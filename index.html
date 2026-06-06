@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dario Gabriel Cervantes | Support, Tech Support, Operations</title>
+  <meta name="description" content="Portfolio of Dario Gabriel Cervantes — Customer Support, Technical Support, Operations, Team Leadership, Dispatch/Service Coordination." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --muted:#a7b0c0;
+      --text:#e8eefc;
+      --accent:#6ea8fe;
+      --line:rgba(255,255,255,.08);
+      --chip:rgba(110,168,254,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue";
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(110,168,254,.18), transparent 50%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(118,247,214,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:980px; margin:0 auto; padding:28px 18px 60px}
+    section{margin-top:18px}
+    .card{
+      padding:20px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(17,26,46,.55);
+      backdrop-filter: blur(8px);
+    }
+
+    /* HERO */
+    .hero-badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(90deg, rgba(110,168,254,.18), rgba(118,247,214,.10));
+      color:var(--text);
+      font-size:13px;
+    }
+    .hero{
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 280px at 15% 10%, rgba(110,168,254,.22), transparent 60%),
+                  radial-gradient(600px 260px at 85% 0%, rgba(255,105,180,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .hero > *{ position:relative; z-index:1; }
+
+    nav{
+      margin:16px 0 0;
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    nav a{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:8px 12px; border-radius:999px;
+      font-size:14px;
+      color:var(--text);
+    }
+
+    .title h1{margin:0 0 6px; font-size:28px; letter-spacing:.2px}
+    .title p{margin:0; color:var(--muted)}
+
+    .meta{
+      color:var(--muted); font-size:14px;
+      display:flex; flex-direction:column; gap:6px;
+      margin-top:14px;
+    }
+    .meta strong{color:var(--text); font-weight:600}
+
+    .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:14px;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, rgba(110,168,254,.25), rgba(110,168,254,.10));
+      border-color:rgba(110,168,254,.35);
+    }
+
+    /* LAYOUT */
+    .split{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:14px;
+    }
+    @media (min-width: 881px){
+      header.hero{
+        display:flex;
+        gap:18px;
+        align-items:flex-start;
+        justify-content:space-between;
+      }
+      .meta{ text-align:right; margin-top:0; }
+    }
+    @media (max-width: 880px){
+      .split{ grid-template-columns:1fr; }
+    }
+
+    /* UI BITS */
+    h2{margin:0 0 10px; font-size:18px}
+    .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .pill{
+      padding:6px 10px; border-radius:999px; background:var(--chip);
+      border:1px solid rgba(110,168,254,.25);
+      font-size:13px; color:var(--text);
+    }
+
+    /* EXPERIENCE / PROJECTS */
+    .timeline{display:flex; flex-direction:column; gap:12px}
+    .role{
+      padding:14px; border-radius:14px; border:1px solid var(--line);
+      background:rgba(0,0,0,.10);
+    }
+    .role-top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .role h3{margin:0; font-size:16px}
+    .role .where{color:var(--muted); font-size:14px; margin-top:2px}
+    .role .when{color:var(--muted); font-size:13px; white-space:nowrap}
+    ul{margin:10px 0 0 18px}
+    li{margin:6px 0}
+
+    /* KEY WINS */
+    .kwins{ display:grid; gap:10px; margin-top:12px; }
+    .kwin{
+      padding:12px 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.10);
+    }
+
+    .kpi-note{
+      margin-top:10px; padding:12px 14px; border-radius:14px;
+      border:1px dashed rgba(255,255,255,.18); background:rgba(255,255,255,.03);
+      color:var(--muted); font-size:14px;
+    }
+    .small{ font-size:13px; color:var(--muted); }
+    footer{margin-top:18px; color:var(--muted); font-size:13px; text-align:center}
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="card hero">
+      <div class="title">
+        <div class="hero-badge">
+          <span>Open to:</span>
+          <strong>Remote Dispatcher • Technical Support • Team Lead • Customer Service</strong>
+        </div>
+
+        <h1 style="margin-top:12px;">Dario Gabriel I L. Cervantes</h1>
+        <p style="margin-top:-2px;">
+          Customer Support • Technical Support • Operations • Dispatch / Service Coordination • Team Leadership
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#contact">Contact</a>
+          <a class="btn" href="#projects">Projects</a>
+          <a class="btn" href="#experience">Experience</a>
+        </div>
+
+        <nav aria-label="Primary" style="margin-top:14px;">
+          <a href="#about">About</a>
+          <a href="#wins">Key Wins</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+        </nav>
+      </div>
+
+      <div class="meta">
+        <div><strong>Location:</strong> Cotabato City, Philippines</div>
+        <div><strong>Phone:</strong> 0951 208 7439</div>
+        <div><strong>Email:</strong> <a href="mailto:dario.gabriel.cervantes.026@gmail.com">dario.gabriel.cervantes.026@gmail.com</a></div>
+        <div class="small">Available for remote / on-site roles</div>
+      </div>
+    </header>
+
+    <section class="split">
+      <div class="card" id="about">
+        <h2>About</h2>
+        <p>
+          Customer Support, Technical Support, and Operations professional with <strong>10+ years</strong> experience in BPO,
+          leadership, and remote dispatch. Strong in troubleshooting, scheduling coordination, KPI management, coaching, and
+          process improvement—focused on delivering fast resolutions and excellent customer experience.
+        </p>
+
+        <div class="pill-row" aria-label="Highlights">
+          <span class="pill">Remote Dispatch</span>
+          <span class="pill">Technical Troubleshooting</span>
+          <span class="pill">Escalations</span>
+          <span class="pill">Coaching & Training</span>
+          <span class="pill">Process Improvement</span>
+        </div>
+      </div>
+
+      <div class="card" id="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li>Email: <a href="mailto:dario.gabriel.cervantes.026@gmail.com">dario.gabriel.cervantes.026@gmail.com</a></li>
+          <li>Phone: 0951 208 7439</li>
+          <li>Location: Cotabato City, Philippines</li>
+          <li>Portfolio: <a href="https://dariocervantes026-cell.github.io/portfolio/">dariocervantes026-cell.github.io/portfolio/</a></li>
+        </ul>
+        <p class="small"></p>
+      </div>
+    </section>
+
+    <section class="card" id="wins">
+      <h2>Key Wins</h2>
+      <div class="kwins">
+        <div class="kwin"><strong>VXI Global Holdings — Sales Performance:</strong> Recognized for achieving <strong>147.63%</strong> overall sales performance.</div>
+        <div class="kwin"><strong>VXI Global Holdings — Voice of Customer (VOC):</strong> Recognized as a <strong>Top Agent</strong> for VOC with <strong>91.30%</strong>.</div>
+        <div class="kwin"><strong>VXI Global Holdings — Overall Attainment:</strong> Recognized for <strong>125.85%</strong> overall attainment.</div>
+        <div class="kwin"><strong>VXI Global Holdings — Resolve Rate Leadership:</strong> As Team Leader, recognized as <strong>Top Team Leader</strong> in resolve rate with <strong>127.05%</strong>.</div>
+        <div class="kwin"><strong>VXI Global Holdings — Team Ranking:</strong> Ranked <strong>5th out of 22 teams</strong> as a Team Leader.</div>
+      </div>
+    </section>
+
+    <section class="card" id="projects">
+      <h2>Portfolio Projects</h2>
+      <p class="small">Selected examples of work that show how I improve customer experience, scheduling accuracy, and team performance.</p>
+
+      <div class="timeline">
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Remote Dispatch & Scheduling Optimization</h3>
+              <div class="where">Service Coordination / Dispatcher</div>
+            </div>
+            <div class="when">Project Case Study</div>
+          </div>
+          <ul>
+            <li>Managed technician scheduling and dispatch for copier repair tickets in a remote setup.</li>
+            <li>Prioritized urgent service tickets while balancing daily workloads and appointment windows.</li>
+            <li>Improved organization of service records to help reduce missed or delayed appointments.</li>
+          </ul>
+          <p class="small"><strong>Tools:</strong> Email, chat, phone coordination, scheduling workflow, documentation/record-keeping</p>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Technical Troubleshooting Playbook</h3>
+              <div class="where">Technical Support</div>
+            </div>
+            <div class="when">Project Case Study</div>
+          </div>
+          <ul>
+            <li>Created a consistent troubleshooting approach for hardware, software, and connectivity issues.</li>
+            <li>Reduced repeat contacts by improving clarity of steps and confirming resolution before closing.</li>
+            <li>Used product documentation updates to improve accuracy and confidence in support responses.</li>
+          </ul>
+          <p class="small"><strong>Tools:</strong> Phone & chat support, knowledge base habits, ticket notes</p>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Team Performance Coaching System</h3>
+              <div class="where">Team Leader (VXI Global Holdings)</div>
+            </div>
+            <div class="when">Project Case Study</div>
+          </div>
+          <ul>
+            <li>Led and coached a 20-agent billing and sales team to achieve KPI targets.</li>
+            <li>Focused coaching on customer handling, productivity, and quality behaviors.</li>
+            <li>Recognitions: Top Team Leader in resolve rate (<strong>127.05%</strong>), ranked <strong>5th of 22</strong> teams.</li>
+          </ul>
+          <p class="small"><strong>Tools:</strong> KPI tracking, QA feedback, coaching notes, action plans</p>
+        </article>
+      </div>
+
+      <div class="kpi-note">
+        Want this to look even stronger? Replace “improved/reduced” lines with exact metrics (example: “reduced missed appointments by 15%” or “improved CSAT to 91%”).
+      </div>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Experience</h2>
+
+      <div class="timeline">
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Service Coordinator / Dispatcher (Remote)</h3>
+              <div class="where">Clear Choice Technical Service</div>
+            </div>
+            <div class="when">Sep 2024 – Sep 2025</div>
+          </div>
+          <ul>
+            <li>Scheduled and dispatched technicians for copier repairs, ensuring timely completion.</li>
+            <li>Communicated with customers by phone, email, and chat to confirm appointments.</li>
+            <li>Maintained organized records and reduced missed appointments.</li>
+            <li>Prioritized urgent service tickets and balanced schedules in a remote setting.</li>
+            <li>Adapted quickly to new tools and systems.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Technical Service Specialist</h3>
+              <div class="where">Full Potential Solutions • Davao City</div>
+            </div>
+            <div class="when">Apr 2024 – Aug 2024</div>
+          </div>
+          <ul>
+            <li>Resolved hardware, software, and connectivity issues while maintaining high customer satisfaction and lowering handling time.</li>
+            <li>Guided customers through troubleshooting via phone and chat (first-contact resolution: add metric if available).</li>
+            <li>Escalated advanced concerns efficiently while maintaining ownership of the customer experience.</li>
+            <li>Stayed current on product updates and technical documentation to improve support accuracy.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Team Leader</h3>
+              <div class="where">VXI Global Holdings • Davao City</div>
+            </div>
+            <div class="when">Jun 2022 – Mar 2024</div>
+          </div>
+          <ul>
+            <li><strong>Top Team Leader in resolve rate</strong> with <strong>127.05%</strong>.</li>
+            <li><strong>Ranked 5th out of 22 teams</strong> as a Team Leader.</li>
+            <li>Led a 20-agent team in billing and sales operations, consistently achieving KPI targets.</li>
+            <li>Coached agents on sales techniques, productivity, and customer handling to improve results.</li>
+            <li>Monitored attendance, quality, and performance metrics to maintain operational standards.</li>
+            <li>Collaborated with management on action plans to recover underperforming metrics.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Subject Matter Expert (SME)</h3>
+              <div class="where">VXI Global Holdings • Davao City</div>
+            </div>
+            <div class="when">Dec 2021 – May 2022</div>
+          </div>
+          <ul>
+            <li>Served as primary escalation support for agents and customers, helping improve issue resolution speed.</li>
+            <li>Created and maintained knowledge base articles, process guides, and training materials.</li>
+            <li>Assisted supervisors with floor support, call handling, and real-time coaching.</li>
+            <li>Helped onboard and develop new hires through process guidance and mentorship.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Customer Account Associate</h3>
+              <div class="where">VXI Global Holdings • Davao City</div>
+            </div>
+            <div class="when">Apr 2018 – Nov 2021</div>
+          </div>
+          <ul>
+            <li><strong>Recognized for sales excellence</strong> with <strong>147.63%</strong> overall sales performance.</li>
+            <li><strong>Top Agent for VOC</strong> with <strong>91.30%</strong>.</li>
+            <li><strong>Recognized overall attainment</strong> of <strong>125.85%</strong>.</li>
+            <li>Delivered high-quality customer service for billing and sales concerns.</li>
+            <li>Processed orders, handled account updates, and resolved complaints professionally.</li>
+            <li>Consistently balanced customer satisfaction with revenue generation opportunities.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Technical Support Representative</h3>
+              <div class="where">Teleperformance • Davao City</div>
+            </div>
+            <div class="when">May 2017 – May 2018</div>
+          </div>
+          <ul>
+            <li>Diagnosed and resolved technical issues via phone, chat, and remote tools.</li>
+            <li>Logged customer interactions accurately in CRM and ticketing systems.</li>
+            <li>Contributed to knowledge base updates and support documentation.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <div>
+              <h3>Customer Account Associate</h3>
+              <div class="where">Sutherland • Davao City</div>
+            </div>
+            <div class="when">Jan 2015 – May 2017</div>
+          </div>
+          <ul>
+            <li>Managed inbound billing and sales inquiries while maintaining customer satisfaction.</li>
+            <li>Identified upselling opportunities and processed service orders accurately.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <div class="pill-row">
+        <span class="pill">Customer Service</span>
+        <span class="pill">Technical Support</span>
+        <span class="pill">Team Leadership</span>
+        <span class="pill">Dispatch Operations</span>
+        <span class="pill">Scheduling & Coordination</span>
+        <span class="pill">CRM Systems</span>
+        <span class="pill">Sales Support</span>
+        <span class="pill">Escalation Handling</span>
+        <span class="pill">Email & Chat Support</span>
+        <span class="pill">Process Improvement</span>
+        <span class="pill">Data Entry</span>
+        <span class="pill">Google Workspace</span>
+        <span class="pill">Microsoft Office</span>
+        <span class="pill">KPI Management</span>
+        <span class="pill">Training & Coaching</span>
+      </div>
+    </section>
+
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <p>
+        <strong>Bachelor of Science in Computer Science</strong><br/>
+        STI College
+      </p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Dario Gabriel Cervantes • Portfolio
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
